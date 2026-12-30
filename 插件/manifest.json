@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "罗盘讲解与流量导出",
+  "version": "2.0.0",
+  "description": "一键生成讲品复盘，按讲解成交、用时、返场和在线变化选款。可保存网页或下载 Excel。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://compass.jinritemai.com/talent*"
+      ],
+      "js": [
+        "read-page.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://compass.jinritemai.com/talent*"
+      ],
+      "js": [
+        "vendor/exceljs.min.js",
+        "analysis.js",
+        "export.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
